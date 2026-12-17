@@ -2,8 +2,7 @@ name: ${project.name}
 main: elevatorsplus.ElevatorsPlus
 author: SoKnight
 version: ${project.version}
-depend: [SKLibrary]
-api-version: 1.13
+api-version: '1.21'
 commands:
   eplus:
     aliases: [ep, elevatorsplus]

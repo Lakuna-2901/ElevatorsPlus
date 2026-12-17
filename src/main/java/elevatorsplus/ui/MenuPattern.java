@@ -39,11 +39,11 @@ public class MenuPattern {
 			if(!name.equals("")) meta.setDisplayName(name);
 			if(!lore.isEmpty()) meta.setLore(lore);
 			
-			meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_POTION_EFFECTS);
+			meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
 			
 			if(config.getBoolean("interface.current.enchanted", false)) {
 				meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
-				meta.addEnchant(Enchantment.ARROW_DAMAGE, 1, true);
+				meta.addEnchant(Enchantment.POWER, 1, true);
 			}
 			
 			current.setItemMeta(meta);
@@ -61,11 +61,11 @@ public class MenuPattern {
 			if(!name.equals("")) meta.setDisplayName(name);
 			if(!lore.isEmpty()) meta.setLore(lore);
 			
-			meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_POTION_EFFECTS);
+			meta.addItemFlags(ItemFlag.HIDE_ATTRIBUTES, ItemFlag.HIDE_ADDITIONAL_TOOLTIP);
 			
 			if(config.getBoolean("interface.other.enchanted", false)) {
 				meta.addItemFlags(ItemFlag.HIDE_ENCHANTS);
-				meta.addEnchant(Enchantment.ARROW_DAMAGE, 1, true);
+				meta.addEnchant(Enchantment.POWER, 1, true);
 			}
 			
 			other.setItemMeta(meta);

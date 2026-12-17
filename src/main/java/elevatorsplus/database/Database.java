@@ -29,12 +29,12 @@ public class Database {
 			this.password = config.getString("database.password", "eplus");
 			this.url = "jdbc:mysql://" + host + ":" + port + "/" + name;
 			
-			Class.forName("com.mysql.jdbc.Driver").newInstance();
+			Class.forName("com.mysql.cj.jdbc.Driver").getDeclaredConstructor().newInstance();
 		} else {
 			String file = config.getString("database.file", "database.db");
 			this.url = "jdbc:sqlite:" + plugin.getDataFolder() + File.separator + file;
 			
-			Class.forName("org.sqlite.JDBC").newInstance();
+			Class.forName("org.sqlite.JDBC").getDeclaredConstructor().newInstance();
 		}
 		
 		// Allowing only ORMLite errors logging
@@ -51,7 +51,7 @@ public class Database {
 	}
 	
 	public ConnectionSource getConnection() throws SQLException {
-		return useSQLite ? new JdbcConnectionSource(url, user, password) : new JdbcConnectionSource(url);
+		return useSQLite ? new JdbcConnectionSource(url) : new JdbcConnectionSource(url, user, password);
 	}
 	
 }
